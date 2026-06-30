@@ -1,0 +1,75 @@
+{
+    "name": "ihangan/laravel-moldova-exchange-rates",
+    "description": "Official BNM (National Bank of Moldova) exchange rates for Laravel: fetch, store and convert, on a schedule.",
+    "keywords": [
+        "laravel",
+        "moldova",
+        "bnm",
+        "exchange-rates",
+        "currency",
+        "mdl",
+        "converter"
+    ],
+    "homepage": "https://github.com/ihangan/laravel-moldova-exchange-rates",
+    "support": {
+        "issues": "https://github.com/ihangan/laravel-moldova-exchange-rates/issues",
+        "source": "https://github.com/ihangan/laravel-moldova-exchange-rates"
+    },
+    "license": "MIT",
+    "authors": [
+        {
+            "name": "Igor Hangan",
+            "email": "igorhangan@gmail.com",
+            "role": "Developer"
+        }
+    ],
+    "require": {
+        "php": "^8.3",
+        "ext-simplexml": "*",
+        "guzzlehttp/guzzle": "^7.8",
+        "illuminate/bus": "^12.0 || ^13.0",
+        "illuminate/console": "^12.0 || ^13.0",
+        "illuminate/contracts": "^12.0 || ^13.0",
+        "illuminate/database": "^12.0 || ^13.0",
+        "illuminate/http": "^12.0 || ^13.0",
+        "illuminate/queue": "^12.0 || ^13.0",
+        "illuminate/support": "^12.0 || ^13.0",
+        "spatie/laravel-package-tools": "^1.92"
+    },
+    "require-dev": {
+        "larastan/larastan": "^3.0",
+        "laravel/pint": "^1.18",
+        "orchestra/testbench": "^10.0 || ^11.0",
+        "phpunit/phpunit": "^11.5.50 || ^12.0"
+    },
+    "autoload": {
+        "psr-4": {
+            "Ihangan\\MoldovaExchangeRates\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Ihangan\\MoldovaExchangeRates\\Tests\\": "tests/"
+        }
+    },
+    "extra": {
+        "laravel": {
+            "providers": [
+                "Ihangan\\MoldovaExchangeRates\\MoldovaExchangeRatesServiceProvider"
+            ],
+            "aliases": {
+                "Bnm": "Ihangan\\MoldovaExchangeRates\\Facades\\Bnm"
+            }
+        }
+    },
+    "scripts": {
+        "test": "vendor/bin/phpunit",
+        "analyse": "vendor/bin/phpstan analyse --memory-limit=512M",
+        "format": "vendor/bin/pint"
+    },
+    "config": {
+        "sort-packages": true
+    },
+    "minimum-stability": "dev",
+    "prefer-stable": true
+}
